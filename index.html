@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Sound of Shapes</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a class="logo" href="#">
+            THE SOUND<br>OF SHAPES.
+        </a>
+
+        <span class="nav-caption">
+            AN EXPERIMENT IN VISUAL MUSIC
+        </span>
+
+        <a class="nav-link" href="#about">ABOUT ↗</a>
+
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <p class="eyebrow">
+                    01 — ART / SOUND / EMOTION
+                </p>
+
+                <h1>
+                    CAN YOU<br>
+                    SEE<br>
+                    SOUND<span>?</span>
+                </h1>
+
+                <p class="description">
+                    An emotion. A sound. A composition.<br>
+                    Discover your own visual language.
+                </p>
+
+                <a class="primary-button" href="#studio">
+                    START CREATING ↗
+                </a>
+
+            </div>
+
+            <div class="hero-art">
+
+                <svg viewBox="0 0 500 500"
+                     xmlns="http://www.w3.org/2000/svg"
+                     role="img"
+                     aria-label="Abstract geometric composition">
+
+                    <circle cx="250" cy="240" r="185"
+                        fill="none" stroke="#171717"/>
+
+                    <circle class="red-circle"
+                        cx="260" cy="210" r="125"
+                        fill="#e74732"/>
+
+                    <circle class="blue-circle"
+                        cx="340" cy="360" r="85"
+                        fill="#2450a8"/>
+
+                    <circle cx="100" cy="300" r="55"
+                        fill="#e7bb30"/>
+
+                    <circle cx="230" cy="200" r="44"
+                        fill="#171717"/>
+
+                    <circle cx="230" cy="200" r="20"
+                        fill="#f3ebdd"/>
+
+                    <polygon points="40,450 220,35 420,440"
+                        fill="none" stroke="#171717"
+                        stroke-width="3"/>
+
+                    <line x1="20" y1="410"
+                        x2="470" y2="100"
+                        stroke="#171717" stroke-width="11"/>
+
+                    <line x1="30" y1="435"
+                        x2="480" y2="130"
+                        stroke="#171717" stroke-width="2"/>
+
+                    <line x1="45" y1="455"
+                        x2="490" y2="150"
+                        stroke="#171717" stroke-width="2"/>
+
+                    <rect x="120" y="40"
+                        width="32" height="150"
+                        fill="#2450a8"
+                        transform="rotate(-30 136 115)"/>
+
+                    <path d="M180 390 Q270 490 410 400"
+                        fill="none"
+                        stroke="#171717"
+                        stroke-width="5"/>
+
+                    <circle cx="420" cy="55" r="13"
+                        fill="#171717"/>
+
+                    <circle cx="50" cy="145" r="8"
+                        fill="#171717"/>
+
+                    <circle cx="455" cy="280" r="6"
+                        fill="#171717"/>
+
+                </svg>
+
+                <p class="art-caption">
+                    FIG. 01 — VISUAL RHYTHM
+                </p>
+
+            </div>
+
+        </section>
+
+        <section id="studio" class="studio">
+
+            <p class="eyebrow">02 — THE CREATIVE STUDIO</p>
+
+            <h2>CHOOSE YOUR<br>EMOTION.</h2>
+
+            <p>Every emotion has its own visual rhythm.</p>
+
+            <div class="mood-grid">
+
+                <button class="mood energy"
+                    data-mood="ENERGY">
+                    <svg class="mood-icon" viewBox="0 0 120 90" aria-hidden="true"><circle cx="67" cy="40" r="31" fill="#171717"/><circle cx="35" cy="67" r="13" fill="#e7bb30"/><path d="M7 80 L111 7 M32 87 L116 24" stroke="#f3ebdd" stroke-width="4"/></svg>
+                    ENERGY
+                </button>
+
+                <button class="mood calm"
+                    data-mood="CALM">
+                    <svg class="mood-icon" viewBox="0 0 120 90" aria-hidden="true"><circle cx="58" cy="45" r="36" fill="none" stroke="#f3ebdd" stroke-width="2"/><circle cx="58" cy="45" r="24" fill="none" stroke="#f3ebdd"/><circle cx="58" cy="45" r="10" fill="#f3ebdd"/></svg>
+                    CALM
+                </button>
+
+                <button class="mood chaos"
+                    data-mood="CHAOS">
+                    <svg class="mood-icon" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 70 L75 5 L110 80 Z" fill="#171717"/><circle cx="82" cy="38" r="25" fill="#e74732"/><path d="M5 15 L110 60 M20 85 L85 0" stroke="#171717" stroke-width="3"/></svg>
+                    CHAOS
+                </button>
+
+            </div>
+
+            <p id="selection" aria-live="polite">
+                SELECT AN EMOTION TO BEGIN.
+            </p>
+
+        </section>
+
+<section id="generator" class="generator" hidden>
+
+    <p class="eyebrow">03 — THE VISUAL EXPERIENCE</p>
+
+    <div class="generator-heading">
+
+        <h2>LET THE<br>MUSIC DRAW.</h2>
+
+        <div class="emotion-indicator">
+            <span>YOUR EMOTION</span>
+            <strong id="current-mood">ENERGY</strong>
+        </div>
+
+    </div>
+
+    <p class="generator-description">
+        Every composition is unique.
+        Explore the visual rhythm of your emotion.
+    </p>
+
+<!-- SOUND EXPERIENCE -->
+
+<div class="sound-player" id="sound-player">
+
+    <div class="sound-top">
+
+        <span>THE SOUND EXPERIENCE</span>
+
+        <span id="sound-bpm">SOUNDTRACK / 01</span>
+
+    </div>
+
+    <div class="sound-main">
+
+        <button id="play-sound"
+                aria-label="Play music"
+                aria-pressed="false">
+
+            <span id="play-symbol">▶</span>
+
+        </button>
+
+        <div class="sound-title">
+
+            <h3 id="sound-name">ENERGY</h3>
+
+            <p id="sound-status">
+                READY — VISUAL RHYTHM
+            </p>
+
+        </div>
+
+        <div class="sound-wave" aria-hidden="true">
+
+            <span style="--h:20px; --i:1"></span>
+            <span style="--h:38px; --i:2"></span>
+            <span style="--h:55px; --i:3"></span>
+            <span style="--h:28px; --i:4"></span>
+            <span style="--h:65px; --i:5"></span>
+            <span style="--h:42px; --i:6"></span>
+            <span style="--h:18px; --i:7"></span>
+            <span style="--h:50px; --i:8"></span>
+            <span style="--h:30px; --i:9"></span>
+            <span style="--h:60px; --i:10"></span>
+            <span style="--h:35px; --i:11"></span>
+            <span style="--h:20px; --i:12"></span>
+
+        </div>
+
+    </div>
+
+    <div class="sound-bottom">
+
+        <label for="sound-volume">VOLUME</label>
+
+        <input type="range"
+               id="sound-volume"
+               min="0"
+               max="100"
+               value="65">
+
+        <span id="volume-value">65%</span>
+
+    </div>
+    <label class="motion-control">
+        <input type="checkbox" id="sound-motion" checked>
+        <span>Animate artwork to music</span>
+    </label>
+
+</div>
+
+<div class="workspace">
+
+    <div class="artwork-frame">
+
+        <canvas id="artwork"
+                width="1600"
+                height="1200"
+                aria-label="Generated abstract artwork. Use the shape selector to edit individual shapes, or click and drag.">
+        </canvas>
+
+    </div>
+
+    <aside class="art-editor">
+
+        <p class="editor-caption">YOUR CREATIVE TOOLS</p>
+
+        <h3>MAKE IT<br>YOURS.</h3>
+
+        <p class="editor-description">
+            Shape your emotion.
+            Create your own visual language.
+        </p>
+
+        <div class="editor-control">
+
+            <label for="density">
+                DENSITY
+                <span id="density-value">5</span>
+            </label>
+
+            <input type="range" id="density"
+                   min="1" max="10" value="5">
+
+        </div>
+
+        <div class="editor-control">
+
+            <label for="shape-size">
+                SHAPE SIZE
+                <span id="size-value">5</span>
+            </label>
+
+            <input type="range" id="shape-size"
+                   min="1" max="10" value="5">
+
+        </div>
+
+        <div class="editor-control">
+
+            <label for="line-weight">
+                LINE WEIGHT
+                <span id="weight-value">5</span>
+            </label>
+
+            <input type="range" id="line-weight"
+                   min="1" max="10" value="5">
+
+        </div>
+
+        <div class="editor-control">
+
+            <label for="rotation">
+                ROTATION
+                <span id="rotation-value">0°</span>
+            </label>
+
+            <input type="range" id="rotation"
+                   min="-180" max="180"
+                   step="5" value="0">
+
+        </div>
+
+        <div class="editor-control">
+
+            <label for="palette">COLOUR PALETTE</label>
+
+            <select id="palette">
+
+                <option value="original">Original</option>
+                <option value="warm">Warm tones</option>
+                <option value="cool">Cool tones</option>
+                <option value="mono">Monochrome</option>
+
+            </select>
+
+        </div>
+
+        <div class="editor-control">
+
+            <label for="background-color">
+                BACKGROUND COLOUR
+            </label>
+
+            <input type="color"
+                   id="background-color"
+                   value="#f3ebdd">
+
+        </div>
+
+        <button id="reset-editor" class="outline-button">
+            RESET ALL EDITS
+        </button>
+        <div class="shape-editor">
+            <h4>EDIT A SHAPE</h4>
+            <p class="editor-description">Select a shape on the artwork or in the list. Drag it to move it. Individual edits persist when you change the global controls.</p>
+            <div class="editor-control">
+                <label for="shape-select">SELECT SHAPE</label>
+                <select id="shape-select"><option value="">None selected</option></select>
+            </div>
+            <fieldset id="shape-controls" disabled>
+                <div class="editor-control">
+                    <label for="object-color">SHAPE COLOUR</label>
+                    <input type="color" id="object-color" value="#171717">
+                </div>
+                <div class="editor-control">
+                    <label for="object-size">SHAPE SCALE <span id="object-size-value">100%</span></label>
+                    <input type="range" id="object-size" min="25" max="200" value="100">
+                </div>
+                <div class="editor-control">
+                    <label for="object-rotation">SHAPE ROTATION <span id="object-rotation-value">0°</span></label>
+                    <input type="range" id="object-rotation" min="-180" max="180" step="5" value="0">
+                </div>
+                <div class="shape-actions">
+                    <button id="reset-shape" class="outline-button" type="button">RESET SHAPE</button>
+                    <button id="delete-shape" class="outline-button" type="button">DELETE SHAPE</button>
+                </div>
+            </fieldset>
+            <button id="undo-delete" class="outline-button" type="button" disabled>RESTORE LAST DELETED</button>
+        </div>
+
+    </aside>
+
+</div>
+
+
+    <div class="artwork-info">
+        <span id="artwork-number">COMPOSITION N. 001</span>
+        <span>1600 × 1200 PX / ORIGINAL GENERATIVE ART</span>
+    </div>
+
+    <div class="generator-actions">
+
+        <button id="generate-new" class="primary-button">
+            GENERATE NEW ART ↗
+        </button>
+
+        <button id="download-art" class="outline-button">
+            DOWNLOAD PNG ↓
+        </button>
+
+    </div>
+
+</section>
+
+       
+        <section id="about" class="about">
+
+            <p class="eyebrow">04 — THE CONCEPT</p>
+
+            <h2>FROM EMOTION<br>TO VISUAL RHYTHM.</h2>
+
+            <p>
+                Inspired by Wassily Kandinsky's exploration
+                of colour, form and music, The Sound of Shapes
+                transforms emotions into original abstract
+                compositions.
+            </p>
+            <div class="concept-details">
+                <div><h3>POINT &amp; LINE</h3><p>Direction, repetition and weight turn simple marks into visual rhythm.</p></div>
+                <div><h3>FORM &amp; COLOUR</h3><p>Circles, triangles, contrast and space suggest a different atmosphere in each mood.</p></div>
+                <div><h3>EMOTION &amp; SOUND</h3><p>Each mood has its own soundtrack. The audio signal animates the composition; the editor lets you interpret it freely.</p></div>
+            </div>
+            <p class="concept-note">An original student project inspired by Kandinsky's visual language, not a reproduction of his paintings. The sound-to-shape mappings are creative interpretations.</p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <span>INSPIRED BY WASSILY KANDINSKY</span>
+        <span>THE SOUND OF SHAPES © 2026</span>
+    </footer>
+
+    <script src="sketch.js"></script>
+
+</body>
+</html>
